@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DermDetect - AI Skin Lesion Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./config.js"></script>
+    <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.15.0",
+    "react-dom": "https://esm.sh/react-dom@^19.1.1",
+    "react": "https://esm.sh/react@^19.1.1"
+  }
+}
+</script>
+    <script>
+      // Error handling for module loading
+      window.addEventListener('error', function(e) {
+        console.error('Script error:', e);
+        document.getElementById('root').innerHTML = '<div style="padding: 20px; color: red;">Error loading application. Check console for details.</div>';
+      });
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div style="padding: 20px; text-align: center;">
+        <h2>Loading DermDetect...</h2>
+        <p>If this message doesn't disappear, check the browser console for errors.</p>
+      </div>
+    </div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

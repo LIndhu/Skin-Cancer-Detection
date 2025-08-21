@@ -1,0 +1,5 @@
+{
+  "name": "DermDetect",
+  "description": "An AI-powered tool to analyze images of skin lesions and provide preliminary classification and recommendations. This tool is for informational purposes only and is not a substitute for professional medical advice.",
+  "requestFramePermissions": []
+}

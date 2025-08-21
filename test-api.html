@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Key Test</title>
+    <script src="./config.js"></script>
+</head>
+<body>
+    <h1>API Key Test</h1>
+    <div id="status"></div>
+    <button onclick="testAPI()">Test API Key</button>
+    
+    <script>
+        function testAPI() {
+            const statusDiv = document.getElementById('status');
+            const apiKey = window.process?.env?.API_KEY;
+            
+            if (!apiKey || apiKey === 'your_api_key_here') {
+                statusDiv.innerHTML = '<p style="color: red;">❌ API key not configured. Please update config.js</p>';
+                return;
+            }
+            
+            if (apiKey.length < 30) {
+                statusDiv.innerHTML = '<p style="color: orange;">⚠️ API key seems too short (length: ' + apiKey.length + ')</p>';
+                return;
+            }
+            
+            statusDiv.innerHTML = '<p style="color: green;">✅ API key loaded (length: ' + apiKey.length + ')</p>';
+            statusDiv.innerHTML += '<p>Key starts with: ' + apiKey.substring(0, 10) + '...</p>';
+        }
+        
+        // Auto-test on load
+        window.onload = testAPI;
+    </script>
+</body>
+</html>
